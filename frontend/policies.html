@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policies | LuxeAttire</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        'dark-rose': '#BE123C',
+                        'brand-black': '#111111',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-white text-brand-black antialiased">
+
+    <header id="navbar-container" class="fixed w-full top-0 z-50 transition-all duration-300"></header>
+
+    <main class="pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <h1 class="text-4xl font-extrabold tracking-tight text-gray-900 mb-10">Store Policies</h1>
+
+        <div class="space-y-12">
+            <!-- Privacy -->
+            <section id="privacy" class="prose prose-lg text-gray-500">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Privacy Policy</h2>
+                <p>
+                    At LuxeAttire, we value your privacy. This policy outlines how we collect, use, and protect your
+                    personal information.
+                    We only collect information necessary to process your orders and improve your shopping experience.
+                </p>
+                <p>
+                    We do not sell your personal data to third parties. All payment information is processed securely
+                    through encrypted gateways.
+                </p>
+            </section>
+
+            <hr class="border-gray-200">
+
+            <!-- Returns -->
+            <section id="returns" class="prose prose-lg text-gray-500">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Return Policy</h2>
+                <p>
+                    We want you to love your purchase. If you are not completely satisfied, you may return items within
+                    30 days of delivery.
+                </p>
+                <ul class="list-disc pl-5 mt-4 space-y-2">
+                    <li>Items must be unworn, unwashed, and with original tags attached.</li>
+                    <li>Return shipping is free for all domestic orders.</li>
+                    <li>Refunds are processed within 5-7 business days of receipt.</li>
+                </ul>
+            </section>
+
+            <hr class="border-gray-200">
+
+            <!-- Terms -->
+            <section id="terms" class="prose prose-lg text-gray-500">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Terms of Service</h2>
+                <p>
+                    By accessing our website, you agree to be bound by these terms of service, all applicable laws and
+                    regulations, and agree that you are responsible for compliance with any applicable local laws.
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <footer id="footer-container" class="bg-brand-black text-white pt-16 pb-8"></footer>
+
+    <script type="module">
+        import { renderNavbar, renderFooter } from './assets/js/modules/ui.js';
+        document.addEventListener('DOMContentLoaded', () => {
+            renderNavbar();
+            renderFooter();
+        });
+    </script>
+</body>
+
+</html>

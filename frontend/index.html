@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeAttire | Premium Clothing Store</title>
+
+    <!-- Google Fonts: Outfit for a modern, premium feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        'dark-rose': '#BE123C', // The specific accent color requested
+                        'brand-black': '#111111',
+                        'brand-gray': '#F9FAFB',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-white text-brand-black antialiased selection:bg-dark-rose selection:text-white">
+
+    <!-- Navigation (Injected by ui.js) -->
+    <header id="navbar-container" class="fixed w-full top-0 z-50 transition-all duration-300"></header>
+
+    <!-- Hero Section -->
+    <section id="hero-section"
+        class="relative h-screen w-full overflow-hidden flex items-center justify-center bg-brand-gray text-white">
+        <!-- Background Container -->
+        <div id="hero-bg" class="absolute inset-0 z-0 bg-brand-black">
+            <!-- Images injected via JS -->
+            <div class="absolute inset-0 bg-cover bg-center bg-no-repeat z-0"
+                style="background-image: url('./assets/images/1.jpg')"></div>
+        </div>
+
+        <!-- Overlay for better text readability -->
+        <div class="absolute inset-0 bg-black/40 z-0"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <h1 id="hero-title"
+                class="text-5xl md:text-7xl font-bold mb-6 tracking-tight animate-slide-up text-white leading-tight">
+                Redefine Your <span class="text-dark-rose">Elegance</span>
+            </h1>
+            <p id="hero-subtitle"
+                class="text-lg md:text-2xl text-gray-200 mb-10 max-w-2xl mx-auto animate-slide-up font-light"
+                style="animation-delay: 0.1s;">
+                Discover the finest collection of premium apparel designed for the modern individual.
+            </p>
+            <div class="pointer-events-auto animate-slide-up" style="animation-delay: 0.2s;">
+                <a href="shop.html"
+                    class="inline-block bg-white text-brand-black px-10 py-4 rounded-full font-medium hover:bg-dark-rose hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    Shop Collection
+                </a>
+            </div>
+        </div>
+
+        <!-- Slider Controls -->
+        <button id="slider-prev"
+            class="absolute left-4 md:left-8 top-1/2 transform -translate-y-1/2 z-20 text-white/50 hover:text-white transition-colors p-2 focus:outline-none">
+            <i class="ph ph-caret-left text-5xl"></i>
+        </button>
+        <button id="slider-next"
+            class="absolute right-4 md:right-8 top-1/2 transform -translate-y-1/2 z-20 text-white/50 hover:text-white transition-colors p-2 focus:outline-none">
+            <i class="ph ph-caret-right text-5xl"></i>
+        </button>
+
+        <!-- Dots -->
+        <div id="slider-dots" class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20 flex space-x-3">
+            <!-- Dots injected via JS -->
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="py-24 px-4 md:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold tracking-tight mb-4">Curated Categories</h2>
+            <p class="text-gray-500 max-w-xl mx-auto">Explore our diverse collection of premium apparel, designed to
+                elevate your personal style.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[400px]">
+
+            <!-- Women's Collection (Large Item) -->
+            <div
+                class="group relative overflow-hidden rounded-3xl cursor-pointer md:col-span-2 md:row-span-1 shadow-lg hover:shadow-2xl transition-all duration-500">
+                <div class="absolute inset-0">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop"
+                        alt="Women's Collection"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300">
+                </div>
+
+                <div
+                    class="absolute bottom-8 left-8 sm:bottom-12 sm:left-12 text-white transform transition-transform duration-500 group-hover:translate-x-2">
+                    <p class="text-sm font-medium tracking-wider uppercase mb-2 text-dark-rose">Trendsetting</p>
+                    <h3 class="text-3xl sm:text-4xl font-bold mb-4">Women's Collection</h3>
+                    <a href="shop.html"
+                        class="inline-flex items-center text-sm font-semibold border-b-2 border-white pb-1 group-hover:border-dark-rose group-hover:text-dark-rose transition-colors">
+                        Shop Now <i class="ph ph-arrow-right ml-2 group-hover:ml-3 transition-all"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Men's Collection -->
+            <div
+                class="group relative overflow-hidden rounded-3xl cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500">
+                <div class="absolute inset-0">
+                    <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?q=80&w=2071&auto=format&fit=crop"
+                        alt="Men's Collection"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300">
+                </div>
+
+                <div
+                    class="absolute bottom-8 left-8 text-white transform transition-transform duration-500 group-hover:translate-x-2">
+                    <p class="text-sm font-medium tracking-wider uppercase mb-2 text-dark-rose">Sophisticated</p>
+                    <h3 class="text-2xl font-bold mb-4">Men's Collection</h3>
+                    <a href="shop.html"
+                        class="inline-flex items-center text-sm font-semibold border-b-2 border-white pb-1 group-hover:border-dark-rose group-hover:text-dark-rose transition-colors">
+                        Shop Now <i class="ph ph-arrow-right ml-2 group-hover:ml-3 transition-all"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Accessories -->
+            <div
+                class="group relative overflow-hidden rounded-3xl cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500">
+                <div class="absolute inset-0">
+                    <img src="https://images.unsplash.com/photo-1511556820780-d912e42b4980?q=80&w=1887&auto=format&fit=crop"
+                        alt="Accessories"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300">
+                </div>
+
+                <div
+                    class="absolute bottom-8 left-8 text-white transform transition-transform duration-500 group-hover:translate-x-2">
+                    <p class="text-sm font-medium tracking-wider uppercase mb-2 text-dark-rose">Finest Details</p>
+                    <h3 class="text-2xl font-bold mb-4">Accessories</h3>
+                    <a href="shop.html"
+                        class="inline-flex items-center text-sm font-semibold border-b-2 border-white pb-1 group-hover:border-dark-rose group-hover:text-dark-rose transition-colors">
+                        Shop Now <i class="ph ph-arrow-right ml-2 group-hover:ml-3 transition-all"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- New Arrivals (Large Item) -->
+            <div
+                class="group relative overflow-hidden rounded-3xl cursor-pointer md:col-span-2 shadow-lg hover:shadow-2xl transition-all duration-500">
+                <div class="absolute inset-0">
+                    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2070&auto=format&fit=crop"
+                        alt="New Arrivals"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300">
+                </div>
+
+                <div
+                    class="absolute bottom-8 left-8 sm:bottom-12 sm:left-12 text-white transform transition-transform duration-500 group-hover:translate-x-2">
+                    <p class="text-sm font-medium tracking-wider uppercase mb-2 text-dark-rose">Just Dropped</p>
+                    <h3 class="text-3xl sm:text-4xl font-bold mb-4">New Arrivals & Exclusives</h3>
+                    <a href="shop.html"
+                        class="inline-flex items-center text-sm font-semibold border-b-2 border-white pb-1 group-hover:border-dark-rose group-hover:text-dark-rose transition-colors">
+                        Shop Now <i class="ph ph-arrow-right ml-2 group-hover:ml-3 transition-all"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Latest Products Section -->
+    <section class="py-16 px-4 md:px-8 max-w-7xl mx-auto border-t border-gray-100">
+        <div class="flex justify-between items-end mb-12">
+            <div>
+                <h2 class="text-3xl font-bold tracking-tight mb-2">Latest Drops</h2>
+                <p class="text-gray-500">Fresh additions to our exclusive collection.</p>
+            </div>
+            <a href="shop.html"
+                class="hidden md:inline-flex items-center font-medium text-dark-rose hover:text-brand-black transition-colors">
+                View All <i class="ph ph-arrow-right ml-2"></i>
+            </a>
+        </div>
+
+        <div class="relative overflow-hidden group">
+            <div id="latest-products-grid" class="flex gap-8">
+                <!-- Products injected via JS -->
+                <div class="w-full h-48 flex items-center justify-center text-gray-400">
+                    Loading latest products...
+                </div>
+            </div>
+
+            <!-- Gradient Overlays for smooth edges -->
+            <div class="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-white to-transparent z-10"></div>
+            <div class="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-white to-transparent z-10"></div>
+        </div>
+
+        <div class="mt-10 text-center md:hidden">
+            <a href="shop.html"
+                class="inline-flex items-center font-medium text-dark-rose hover:text-brand-black transition-colors">
+                View All <i class="ph ph-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer (Injected by ui.js) -->
+    <footer id="footer-container" class="bg-brand-black text-white pt-16 pb-8"></footer>
+
+    <!-- Main Scripts -->
+    <script type="module" src="./assets/js/main.js"></script>
+</body>
+
+</html>

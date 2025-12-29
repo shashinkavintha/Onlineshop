@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found | LuxeAttire</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-rose': '#BE123C',
+                        'brand-black': '#111111',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 h-screen flex flex-col justify-center items-center text-center px-4">
+    <h1 class="text-9xl font-bold text-gray-200">404</h1>
+    <h2 class="text-3xl font-bold text-brand-black mt-4">Page Not Found</h2>
+    <p class="text-gray-500 mt-2 mb-8 max-w-md">Sorry, we couldn’t find the page you’re looking for. It might have been
+        moved or deleted.</p>
+    <a href="index.html"
+        class="bg-brand-black text-white px-8 py-3 rounded-full hover:bg-dark-rose transition-colors duration-300 font-medium">
+        Go Back Home
+    </a>
+</body>
+
+</html>

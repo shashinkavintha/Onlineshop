@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist | LuxeAttire</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        'dark-rose': '#BE123C',
+                        'brand-black': '#111111',
+                        'brand-gray': '#F9FAFB',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-white text-brand-black antialiased">
+
+    <header id="navbar-container" class="fixed w-full top-0 z-50 transition-all duration-300"></header>
+
+    <main class="pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-[60vh]">
+        <h1 class="text-3xl font-extrabold tracking-tight text-gray-900 mb-10">My Wishlist</h1>
+
+        <div id="wishlist-container" class="grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
+            <!-- Items injected here -->
+        </div>
+
+        <div id="empty-state" class="hidden text-center py-20">
+            <i class="ph ph-heart-break text-4xl text-gray-300 mb-4 block"></i>
+            <p class="text-gray-500">Your wishlist is empty.</p>
+            <a href="shop.html" class="text-dark-rose hover:underline mt-2 inline-block">Explore our collection</a>
+        </div>
+    </main>
+
+    <footer id="footer-container" class="bg-brand-black text-white pt-16 pb-8"></footer>
+
+    <script type="module">
+        import { renderNavbar, renderFooter, updateWishlistCount } from './assets/js/modules/ui.js';
+        import { createProductCard } from './assets/js/modules/products.js';
+        import { wishlist } from './assets/js/modules/wishlist.js';
+
+        // Backend URL for image mapping (should match products.js)
+        const BACKEND_URL = 'http://localhost:8080/';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            renderNavbar();
+            renderFooter();
+
+            const userStr = localStorage.getItem('user');
+            if (!userStr) {
+                // Not logged in
+                window.location.href = 'login.html';
+                return;
+            }
+            const user = JSON.parse(userStr);
+
+            const container = document.getElementById('wishlist-container');
+            const emptyState = document.getElementById('empty-state');
+            const headerContainer = document.querySelector('h1').parentElement; // Get parent of h1
+
+            // Add Clear Button container
+            const actionContainer = document.createElement('div');
+            actionContainer.className = 'flex justify-between items-center mb-10';
+
+            // Move H1 into new container
+            const h1 = document.querySelector('h1');
+            actionContainer.appendChild(h1.cloneNode(true));
+            h1.remove(); // Remove old h1
+
+            headerContainer.insertBefore(actionContainer, headerContainer.firstChild);
+
+            const loading = document.createElement('div');
+            loading.className = 'col-span-full text-center py-20 text-gray-400';
+            loading.innerText = 'Loading wishlist...';
+            container.appendChild(loading);
+
+            try {
+                const wishlistItems = await wishlist.getItems(user.id);
+                loading.remove();
+
+                if (!wishlistItems || wishlistItems.length === 0) {
+                    container.classList.add('hidden');
+                    emptyState.classList.remove('hidden');
+                    emptyState.classList.add('block');
+                } else {
+                    // Show Clear Button if items exist
+                    const clearBtn = document.createElement('button');
+                    clearBtn.innerHTML = '<i class="ph ph-trash mr-2"></i> Clear Wishlist';
+                    clearBtn.className = 'text-red-500 hover:text-red-700 font-medium flex items-center transition-colors text-sm';
+                    clearBtn.onclick = async () => {
+                        if (confirm('Are you sure you want to clear your wishlist?')) {
+                            const success = await wishlist.clearItems(user.id);
+                            if (success) {
+                                window.location.reload();
+                            } else {
+                                alert('Failed to clear wishlist');
+                            }
+                        }
+                    };
+                    actionContainer.appendChild(clearBtn);
+
+                    container.classList.remove('hidden');
+                    emptyState.classList.add('hidden');
+
+                    container.innerHTML = wishlistItems.map(p => {
+                        // Map backend product to frontend format used by createProductCard
+                        const mappedProduct = {
+                            id: p.id,
+                            name: p.name,
+                            price: p.price,
+                            category: p.category,
+                            // Handle image URL logic
+                            image: p.imageUrl ? (p.imageUrl.startsWith('http') ? p.imageUrl : `${BACKEND_URL}${p.imageUrl}`) : 'https://via.placeholder.com/300',
+                            description: p.description
+                        };
+                        return createProductCard(mappedProduct);
+                    }).join('');
+
+                    // Mark all items as liked since we are in the wishlist
+                    document.querySelectorAll('[class*="wishlist-icon-"]').forEach(icon => {
+                        icon.classList.remove('ph-heart');
+                        icon.classList.add('ph-heart-fill', 'text-dark-rose');
+                    });
+                }
+            } catch (error) {
+                console.error('Failed to load wishlist', error);
+                loading.innerText = 'Failed to load wishlist. Please try again later.';
+            }
+        });
+    </script>
+</body>
+
+</html>

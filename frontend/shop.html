@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Collection | LuxeAttire</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        'dark-rose': '#BE123C',
+                        'brand-black': '#111111',
+                        'brand-gray': '#F9FAFB',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-white text-brand-black antialiased">
+
+    <header id="navbar-container" class="fixed w-full top-0 z-50 transition-all duration-300"></header>
+
+    <main class="pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex items-baseline justify-between border-b border-gray-200 pb-6 pt-10">
+            <h1 class="text-4xl font-bold tracking-tight text-brand-black">New Arrivals</h1>
+            <div class="flex items-center">
+                <div class="relative inline-block text-left">
+                    <select id="sort-select"
+                        class="group inline-flex justify-center text-sm font-medium text-gray-700 hover:text-gray-900 border-none focus:ring-0 bg-transparent cursor-pointer">
+                        <option value="newest">Newest</option>
+                        <option value="price_asc">Price: Low to High</option>
+                        <option value="price_desc">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <section aria-labelledby="products-heading" class="pb-24 pt-6">
+            <div class="grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-4">
+                <!-- Filters (Sidebar) -->
+                <form class="hidden lg:block sticky top-24">
+                    <!-- Search Widget -->
+                    <div class="mb-8">
+                        <label for="search-input" class="sr-only">Search</label>
+                        <div class="relative">
+                            <input type="text" id="search-input" placeholder="Search products..."
+                                class="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-dark-rose transition-colors">
+                            <i class="ph ph-magnifying-glass absolute left-3 top-2.5 text-gray-400"></i>
+                        </div>
+                    </div>
+
+                    <h3 class="font-medium text-gray-900 mb-4">Categories</h3>
+                    <ul role="list" id="category-list"
+                        class="space-y-3 border-b border-gray-200 pb-6 text-sm text-gray-600">
+                        <!-- Dynamic Categories -->
+                        <li><span class="text-gray-400">Loading categories...</span></li>
+                    </ul>
+
+                    <div class="border-b border-gray-200 py-6">
+                        <h3 class="-my-3 flow-root">
+                            <span class="font-medium text-gray-900">Color</span>
+                        </h3>
+                        <div class="pt-6" id="filter-section-color">
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <input id="filter-color-0" name="color[]" value="white" type="checkbox"
+                                        class="h-4 w-4 rounded border-gray-300 text-dark-rose focus:ring-dark-rose">
+                                    <label for="filter-color-0" class="ml-3 text-sm text-gray-600">White</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input id="filter-color-1" name="color[]" value="beige" type="checkbox"
+                                        class="h-4 w-4 rounded border-gray-300 text-dark-rose focus:ring-dark-rose">
+                                    <label for="filter-color-1" class="ml-3 text-sm text-gray-600">Beige</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input id="filter-color-2" name="color[]" value="blue" type="checkbox"
+                                        class="h-4 w-4 rounded border-gray-300 text-dark-rose focus:ring-dark-rose">
+                                    <label for="filter-color-2" class="ml-3 text-sm text-gray-600">Blue</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Product Grid -->
+                <div class="lg:col-span-3">
+                    <div id="product-grid"
+                        class="grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
+                        <!-- Products injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer-container" class="bg-brand-black text-white pt-16 pb-8"></footer>
+
+    <script type="module">
+        import { renderNavbar, renderFooter } from './assets/js/modules/ui.js';
+        import { products, createProductCard, fetchProductsFromApi, fetchCategories } from './assets/js/modules/products.js';
+        import { cart } from './assets/js/modules/cart.js';
+        import { wishlist } from './assets/js/modules/wishlist.js';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            renderNavbar();
+            renderFooter();
+            cart.init();
+
+            // --- INIT LOGIC ---
+            await renderCategories();
+            await loadProducts(); // Initial Load
+
+            // --- FILTER VARS ---
+            const searchInput = document.getElementById('search-input');
+            const sortSelect = document.getElementById('sort-select');
+            let activeCategory = null;
+
+            // --- FUNCTIONS ---
+            async function renderCategories() {
+                const list = document.getElementById('category-list');
+                const categories = await fetchCategories();
+
+                if (categories && categories.length > 0) {
+                    list.innerHTML = categories.map(cat => `
+                        <li>
+                            <a href="#" class="category-filter block hover:text-dark-rose transition-colors capitalize px-2 py-1 rounded-md hover:bg-gray-50" data-category="${cat}">
+                                ${cat}
+                            </a>
+                        </li>
+                    `).join('');
+
+                    // Re-attach listeners after render
+                    attachCategoryListeners();
+                } else {
+                    list.innerHTML = '<li>No categories found</li>';
+                }
+            }
+
+            function attachCategoryListeners() {
+                document.querySelectorAll('.category-filter').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const allLinks = document.querySelectorAll('.category-filter');
+
+                        const newCategory = e.target.dataset.category;
+                        if (activeCategory === newCategory) {
+                            // Toggle Off
+                            activeCategory = null;
+                            allLinks.forEach(l => l.classList.remove('text-dark-rose', 'font-bold', 'bg-pink-50'));
+                        } else {
+                            // Toggle On
+                            activeCategory = newCategory;
+                            allLinks.forEach(l => l.classList.remove('text-dark-rose', 'font-bold', 'bg-pink-50'));
+                            e.target.classList.add('text-dark-rose', 'font-bold', 'bg-pink-50');
+                        }
+
+                        triggerLoad();
+                    });
+                });
+            }
+
+            async function loadProducts(filters = {}) {
+                const grid = document.getElementById('product-grid');
+                grid.innerHTML = '<div class="col-span-full h-64 flex items-center justify-center"><i class="ph ph-spinner animate-spin text-4xl text-dark-rose"></i></div>';
+
+                const loadedProducts = await fetchProductsFromApi(filters);
+
+                if (grid) {
+                    if (loadedProducts.length > 0) {
+                        grid.innerHTML = loadedProducts.map(product => createProductCard(product)).join('');
+                        await updateWishlistUI();
+                    } else {
+                        grid.innerHTML = `
+                            <div class="col-span-full text-center py-12">
+                                <i class="ph ph-mask-sad text-4xl text-gray-300 mb-4"></i>
+                                <p class="text-gray-500 text-lg">No products found matching your filters.</p>
+                                <button onclick="window.location.reload()" class="mt-4 text-dark-rose font-medium hover:underline">Clear Filters</button>
+                            </div>
+                        `;
+                    }
+                }
+            }
+
+            async function updateWishlistUI() {
+                const userStr = localStorage.getItem('user');
+                if (!userStr) return; // Not logged in
+
+                try {
+                    const user = JSON.parse(userStr);
+                    const wishlistItems = await wishlist.getItems(user.id);
+                    // Create a Set of product IDs in the wishlist for O(1) lookup
+                    const wishlistIds = new Set(wishlistItems.map(p => p.id));
+
+                    // Using a more precise selector if possible, or iterating the rendered cards
+                    // Since specific logic for extracting ID from class is tricky if class varies, 
+                    // we can iterate the Loaded Products if we had access, but loadedProducts scope is local to loadProducts.
+                    // Instead, let's use the DOM.
+
+                    document.querySelectorAll('[class*="wishlist-icon-"]').forEach(icon => {
+                        // Extract ID from class list. Example: "ph ph-heart text-xl wishlist-icon-123"
+                        const classes = Array.from(icon.classList);
+                        const idClass = classes.find(c => c.startsWith('wishlist-icon-'));
+                        if (idClass) {
+                            const idStr = idClass.replace('wishlist-icon-', '');
+                            // Backend IDs are numbers, JSON might parse them as numbers. Set stores numbers.
+                            // But idStr is string.
+                            const id = parseInt(idStr);
+
+                            if (wishlistIds.has(id)) {
+                                icon.classList.remove('ph-heart');
+                                icon.classList.add('ph-heart-fill', 'text-dark-rose');
+                            }
+                        }
+                    });
+
+                } catch (error) {
+                    console.error("Error syncing wishlist UI:", error);
+                }
+            }
+
+            function triggerLoad() {
+                loadProducts({
+                    search: searchInput ? searchInput.value.trim() : '',
+                    category: activeCategory,
+                    sort: sortSelect ? sortSelect.value : 'newest'
+                });
+            }
+
+            // --- LISTENERS ---
+
+            // 1. Search
+            let timeout = null;
+            if (searchInput) {
+                searchInput.addEventListener('input', () => {
+                    clearTimeout(timeout);
+                    timeout = setTimeout(triggerLoad, 500);
+                });
+            }
+
+            // 2. Sort
+            if (sortSelect) {
+                sortSelect.addEventListener('change', triggerLoad);
+            }
+
+        });
+    </script>
+</body>
+
+</html>

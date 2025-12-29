@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | LuxeAttire</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        'dark-rose': '#BE123C',
+                        'brand-black': '#111111',
+                        'brand-gray': '#F9FAFB',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-brand-gray text-brand-black antialiased">
+
+    <header id="navbar-container" class="fixed w-full top-0 z-50 transition-all duration-300"></header>
+
+    <main class="pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h1 class="text-4xl font-extrabold tracking-tight text-brand-black">Get in Touch</h1>
+            <p class="mt-4 text-lg text-gray-500">We'd love to hear from you. Our team is always here to chat.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+            <!-- Contact Info -->
+            <div class="bg-brand-black text-white rounded-2xl p-8 lg:p-12 shadow-xl">
+                <h3 class="text-2xl font-bold mb-8">Contact Information</h3>
+                <div class="space-y-6">
+                    <div class="flex items-start space-x-4">
+                        <i class="ph ph-envelope text-2xl text-dark-rose mt-1"></i>
+                        <div>
+                            <p class="font-medium">Email</p>
+                            <p class="text-gray-400">support@luxeattire.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <i class="ph ph-phone text-2xl text-dark-rose mt-1"></i>
+                        <div>
+                            <p class="font-medium">Phone</p>
+                            <p class="text-gray-400">+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <i class="ph ph-map-pin text-2xl text-dark-rose mt-1"></i>
+                        <div>
+                            <p class="font-medium">Office</p>
+                            <p class="text-gray-400">123 Fashion Blvd, Design District<br>New York, NY 10012</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12">
+                    <h4 class="font-medium mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-dark-rose transition-colors"><i
+                                class="ph ph-instagram-logo text-xl"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-dark-rose transition-colors"><i
+                                class="ph ph-twitter-logo text-xl"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-dark-rose transition-colors"><i
+                                class="ph ph-facebook-logo text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="lg:col-span-2 bg-white rounded-2xl p-8 lg:p-12 shadow-md">
+                <form class="space-y-6" onsubmit="event.preventDefault(); alert('Message Sent!'); this.reset();">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                            <input type="text" id="name"
+                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-dark-rose focus:ring-dark-rose p-3 border">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                            <input type="email" id="email"
+                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-dark-rose focus:ring-dark-rose p-3 border">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-gray-700">Subject</label>
+                        <input type="text" id="subject"
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-dark-rose focus:ring-dark-rose p-3 border">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+                        <textarea id="message" rows="4"
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-dark-rose focus:ring-dark-rose p-3 border"></textarea>
+                    </div>
+                    <div>
+                        <button type="submit"
+                            class="w-full inline-flex justify-center py-3 px-6 border border-transparent shadow-sm text-base font-medium rounded-md text-white bg-brand-black hover:bg-dark-rose focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-dark-rose transition-colors">
+                            Send Message
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer id="footer-container" class="bg-brand-black text-white pt-16 pb-8"></footer>
+
+    <script type="module">
+        import { renderNavbar, renderFooter } from './assets/js/modules/ui.js';
+        document.addEventListener('DOMContentLoaded', () => {
+            renderNavbar();
+            renderFooter();
+        });
+    </script>
+</body>
+
+</html>

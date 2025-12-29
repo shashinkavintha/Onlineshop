@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | LuxeAttire</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        'dark-rose': '#BE123C',
+                        'brand-black': '#111111',
+                        'brand-gray': '#F9FAFB',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 text-brand-black antialiased">
+
+    <!-- Simplified Navbar -->
+    <header class="bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+            <a href="index.html" class="text-2xl font-bold tracking-tighter text-brand-black">
+                Luxe<span class="text-dark-rose">Checkout</span>.
+            </a>
+            <a href="cart.html" class="text-sm font-medium text-dark-rose hover:text-brand-black">Back to Cart</a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto pt-16 pb-24 px-4 sm:px-6 lg:px-8">
+        <div class="lg:grid lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16">
+            <!-- Order Form -->
+            <div>
+                <form class="space-y-12" id="checkout-form" onsubmit="event.preventDefault(); window.completeOrder();">
+                    <!-- Contact Info -->
+                    <div>
+                        <h2 class="text-lg font-medium text-gray-900">Contact Information</h2>
+                        <div class="mt-4">
+                            <label for="email" class="block text-sm font-medium text-gray-700">Email address</label>
+                            <div class="mt-1">
+                                <input type="email" id="email" name="email" required
+                                    class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-dark-rose focus:border-dark-rose sm:text-sm p-3 border">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shipping Address -->
+                    <div class="border-t border-gray-200 pt-10">
+                        <h2 class="text-lg font-medium text-gray-900">Shipping Address</h2>
+                        <div class="mt-4 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-4">
+                            <div class="sm:col-span-1">
+                                <label for="first-name" class="block text-sm font-medium text-gray-700">First
+                                    name</label>
+                                <div class="mt-1">
+                                    <input type="text" id="first-name" name="first-name" required
+                                        class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-dark-rose focus:border-dark-rose sm:text-sm p-3 border">
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-1">
+                                <label for="last-name" class="block text-sm font-medium text-gray-700">Last name</label>
+                                <div class="mt-1">
+                                    <input type="text" id="last-name" name="last-name" required
+                                        class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-dark-rose focus:border-dark-rose sm:text-sm p-3 border">
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label for="address" class="block text-sm font-medium text-gray-700">Address</label>
+                                <div class="mt-1">
+                                    <input type="text" id="address" name="address" required
+                                        class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-dark-rose focus:border-dark-rose sm:text-sm p-3 border">
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-1">
+                                <label for="city" class="block text-sm font-medium text-gray-700">City</label>
+                                <div class="mt-1">
+                                    <input type="text" id="city" name="city" required
+                                        class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-dark-rose focus:border-dark-rose sm:text-sm p-3 border">
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-1">
+                                <label for="postal-code" class="block text-sm font-medium text-gray-700">Postal
+                                    code</label>
+                                <div class="mt-1">
+                                    <input type="text" id="postal-code" name="postal-code" required
+                                        class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-dark-rose focus:border-dark-rose sm:text-sm p-3 border">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method info -->
+                    <div class="border-t border-gray-200 pt-10">
+                        <h2 class="text-lg font-medium text-gray-900">Payment Details</h2>
+                        <div class="mt-6 bg-gray-50 p-4 rounded-lg flex items-center">
+                            <img src="https://www.payhere.lk/downloads/images/payhere_square_banner.png" alt="PayHere"
+                                class="h-12 mr-4">
+                            <div>
+                                <p class="text-sm font-medium text-gray-900">Secured by PayHere</p>
+                                <p class="text-xs text-gray-500">You will be redirected to PayHere payment gateway to
+                                    complete your purchase securely.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-200 pt-6">
+                        <button type="submit"
+                            class="w-full bg-brand-black border border-transparent rounded-md shadow-sm py-4 px-4 text-lg font-medium text-white hover:bg-dark-rose focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-dark-rose transition-colors duration-300">
+                            Confirm Order
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Order Summary Sidebar -->
+            <div class="mt-10 lg:mt-0">
+                <h2 class="text-lg font-medium text-gray-900">Order Summary</h2>
+
+                <div class="mt-4 bg-white border border-gray-200 rounded-lg shadow-sm">
+                    <ul role="list" class="divide-y divide-gray-200 px-6 max-h-96 overflow-y-auto"
+                        id="order-items-list">
+                        <!-- Injected Items -->
+                    </ul>
+                    <dl class="border-t border-gray-200 py-6 px-6 space-y-6">
+                        <div class="flex items-center justify-between">
+                            <dt class="text-sm text-gray-600">Subtotal</dt>
+                            <dd class="text-sm font-medium text-gray-900" id="summary-subtotal">$0.00</dd>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <dt class="text-sm text-gray-600">Shipping</dt>
+                            <dd class="text-sm font-medium text-gray-900">$5.00</dd>
+                        </div>
+                        <div class="flex items-center justify-between border-t border-gray-200 pt-6">
+                            <dt class="text-base font-bold text-gray-900">Total</dt>
+                            <dd class="text-base font-bold text-gray-900" id="summary-total">$0.00</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 py-10">
+        <p class="text-center text-gray-500 text-sm">&copy; 2024 LuxeAttire. All rights handled.</p>
+    </footer>
+
+    <!-- PayHere SDK -->
+    <script type="text/javascript" src="https://www.payhere.lk/lib/payhere.js"></script>
+
+    <script type="module">
+        import { cart } from './assets/js/modules/cart.js';
+
+        // Auto-fill logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const userStr = localStorage.getItem('user');
+            if (userStr) {
+                const user = JSON.parse(userStr);
+                document.getElementById('email').value = user.email;
+                document.getElementById('first-name').value = user.fullName.split(' ')[0] || '';
+                document.getElementById('last-name').value = user.fullName.split(' ').slice(1).join(' ') || '';
+            }
+
+            const items = cart.getItems();
+            if (items.length === 0) {
+                window.location.href = 'shop.html';
+                return;
+            }
+
+            const list = document.getElementById('order-items-list');
+            list.innerHTML = items.map(item => `
+                <li class="flex py-6">
+                    <img src="${item.image}" alt="${item.name}" class="h-16 w-16 rounded-md object-cover object-center border border-gray-200">
+                    <div class="ml-4 flex flex-1 flex-col">
+                        <div class="flex justify-between text-base font-medium text-gray-900">
+                            <h3>${item.name}</h3>
+                            <p class="ml-4">$${(item.price * item.quantity).toFixed(2)}</p>
+                        </div>
+                        <p class="mt-1 text-sm text-gray-500">${item.size} | ${item.color}</p>
+                         <p class="mt-1 text-sm text-gray-500">Qty ${item.quantity}</p>
+                    </div>
+                </li>
+            `).join('');
+
+            const subtotal = cart.getTotal();
+            const shipping = 5.00;
+            document.getElementById('summary-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('summary-total').textContent = `$${(subtotal + shipping).toFixed(2)}`;
+        });
+
+        window.completeOrder = async () => {
+            const form = document.getElementById('checkout-form');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const btn = document.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            btn.innerText = 'Processing...';
+            btn.disabled = true;
+            btn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            // 1. Prepare Customer Data
+            const firstName = document.getElementById('first-name').value;
+            const lastName = document.getElementById('last-name').value;
+            const email = document.getElementById('email').value;
+            const address = document.getElementById('address').value;
+            const city = document.getElementById('city').value;
+            const postalCode = document.getElementById('postal-code').value;
+            const phone = "0771234567"; // Placeholder, add input if needed
+
+            const customerData = {
+                fullName: `${firstName} ${lastName}`,
+                email: email,
+                phone: phone,
+                address: `${address}, ${city}, ${postalCode}`
+            };
+
+            // 2. Prepare Order Items
+            const cartItems = cart.getItems();
+            const orderItems = cartItems.map(item => ({
+                product: { id: item.id },
+                quantity: item.quantity,
+                price: item.price
+            }));
+
+            // 3. Calculate Total
+            const subtotal = cart.getTotal();
+            const shipping = 5.00;
+            const totalAmount = subtotal + shipping;
+
+            // 4. Check Auth for UserId
+            const userStr = localStorage.getItem('user');
+            let userId = null;
+            if (userStr) {
+                const user = JSON.parse(userStr);
+                userId = user.id;
+            }
+
+            // 5. Construct Payload for Backend
+            const orderPayload = {
+                customer: customerData,
+                items: orderItems,
+                totalAmount: totalAmount,
+                status: "PENDING", // Initial status
+                paymentMethod: "PayHere",
+                userId: userId
+            };
+
+            // 6. Send API Request
+            try {
+                const userObj = JSON.parse(userStr || '{}');
+                const token = userObj.token;
+
+                if (!token) {
+                    alert("You must be logged in to place an order.");
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                // Step A: Create Order in Backend
+                const response = await fetch('http://localhost:8080/api/orders', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(orderPayload)
+                });
+
+                if (response.ok) {
+                    const savedOrder = await response.json();
+
+                    // Step B: Start PayHere Payment
+                    // IMPORTANT: You need to replace '121XXXX' with your actual PayHere Sandbox Merchant ID
+                    const payment = {
+                        "sandbox": true,
+                        "merchant_id": "1233318", // <--- REPLACE THIS ID
+                        "return_url": "http://localhost:8080/profile.html", // Where to go on success
+                        "cancel_url": "http://localhost:8080/checkout.html", // Where to go on cancel
+                        "notify_url": "http://localhost:8080/api/payhere/notify", // Backend endpoint (Won't work on localhost without public IP)
+                        "order_id": savedOrder.id.toString(),
+                        "items": "LuxeAttire Order #" + savedOrder.id,
+                        "amount": totalAmount.toFixed(2),
+                        "currency": "LKR", // Changed to LKR for PayHere usually, or USD if enabled
+                        "hash": "", // Hash is optional in Sandbox if validation is disabled, otherwise needs generic from backend
+                        "first_name": firstName,
+                        "last_name": lastName,
+                        "email": email,
+                        "phone": phone,
+                        "address": address,
+                        "city": city,
+                        "country": "Sri Lanka",
+                        "delivery_address": address,
+                        "delivery_city": city,
+                        "delivery_country": "Sri Lanka",
+                        "custom_1": "",
+                        "custom_2": ""
+                    };
+
+                    payhere.startPayment(payment);
+
+                    // PayHere Callbacks
+                    payhere.onCompleted = function onCompleted(orderId) {
+                        console.log("Payment completed. OrderID:" + orderId);
+                        alert("Payment successful!");
+                        cart.saveItems([]);
+                        window.location.href = 'profile.html';
+                    };
+
+                    payhere.onDismissed = function onDismissed() {
+                        console.log("Payment dismissed");
+                        btn.innerText = "Pay with PayHere";
+                        btn.disabled = false;
+                        btn.classList.remove('opacity-75', 'cursor-not-allowed');
+                    };
+
+                    payhere.onError = function onError(error) {
+                        console.log("Error:" + error);
+                        alert("Payment Error: " + error);
+                        btn.innerText = "Pay with PayHere";
+                        btn.disabled = false;
+                        btn.classList.remove('opacity-75', 'cursor-not-allowed');
+                    };
+
+                } else {
+                    const errorText = await response.text();
+                    alert('Order creation failed: ' + errorText);
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-75', 'cursor-not-allowed');
+                }
+            } catch (error) {
+                console.error('Network error:', error);
+                alert('Connection error. Please check your backend.');
+                btn.innerText = originalText;
+                btn.disabled = false;
+                btn.classList.remove('opacity-75', 'cursor-not-allowed');
+            }
+        };
+    </script>
+</body>
+
+</html>

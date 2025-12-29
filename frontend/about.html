@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | LuxeAttire</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        'dark-rose': '#BE123C',
+                        'brand-black': '#111111',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-white text-brand-black antialiased">
+
+    <header id="navbar-container" class="fixed w-full top-0 z-50 transition-all duration-300"></header>
+
+    <main class="pt-24 pb-16">
+        <!-- Hero -->
+        <div class="relative bg-gray-900 py-32 px-6 sm:py-40 sm:px-12 lg:px-16 mb-20">
+            <div class="absolute inset-0 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070&auto=format&fit=crop"
+                    alt="Office" class="w-full h-full object-cover object-center opacity-30">
+            </div>
+            <div class="relative max-w-3xl mx-auto text-center">
+                <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">We Are LuxeAttire
+                </h1>
+                <p class="mt-6 text-xl text-gray-300">Crafting the future of fashion with elegance, sustainability, and
+                    timeless design.</p>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-24 lg:items-center">
+                <div>
+                    <h2 class="text-3xl font-bold tracking-tight text-gray-900">Our Story</h2>
+                    <p class="mt-4 text-lg text-gray-500 leading-relaxed">
+                        Founded in 2024, LuxeAttire began with a simple mission: to make premium quality fashion
+                        accessible without compromising on ethical standards. We believe that true elegance lies in the
+                        details—from the stitch of a hem to the sourcing of our fabrics.
+                    </p>
+                    <p class="mt-4 text-lg text-gray-500 leading-relaxed">
+                        Our collections are curated to withstand the test of time, moving away from fast fashion trends
+                        towards durable, versatile pieces that define a wardrobe.
+                    </p>
+                </div>
+                <div class="mt-12 lg:mt-0 relative">
+                    <div class="aspect-w-3 aspect-h-2 rounded-lg overflow-hidden shadow-xl">
+                        <img class="object-cover rounded-lg shadow-lg"
+                            src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=2070&auto=format&fit=crop"
+                            alt="Our studio">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="mt-20 grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-4 border-t border-gray-200 pt-10">
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-dark-rose">10k+</div>
+                    <div class="mt-2 text-sm font-medium text-gray-500">Happy Customers</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-dark-rose">100%</div>
+                    <div class="mt-2 text-sm font-medium text-gray-500">Ethical Sourcing</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-dark-rose">50+</div>
+                    <div class="mt-2 text-sm font-medium text-gray-500">Global Partners</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-dark-rose">24/7</div>
+                    <div class="mt-2 text-sm font-medium text-gray-500">Support</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="footer-container" class="bg-brand-black text-white pt-16 pb-8"></footer>
+
+    <script type="module">
+        import { renderNavbar, renderFooter } from './assets/js/modules/ui.js';
+        document.addEventListener('DOMContentLoaded', () => {
+            renderNavbar();
+            renderFooter();
+        });
+    </script>
+</body>
+
+</html>

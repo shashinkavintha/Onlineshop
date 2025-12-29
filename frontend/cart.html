@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | LuxeAttire</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        'dark-rose': '#BE123C',
+                        'brand-black': '#111111',
+                        'brand-gray': '#F9FAFB',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-white text-brand-black antialiased">
+
+    <header id="navbar-container" class="fixed w-full top-0 z-50 transition-all duration-300"></header>
+
+    <main class="pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-[60vh]">
+        <h1 class="text-3xl font-extrabold tracking-tight text-gray-900 mb-10">Shopping Cart</h1>
+
+        <div class="lg:grid lg:grid-cols-12 lg:gap-x-12 lg:items-start xl:gap-x-16">
+            <!-- Items List -->
+            <section aria-labelledby="cart-heading" class="lg:col-span-7">
+                <h2 id="cart-heading" class="sr-only">Items in your shopping cart</h2>
+                <ul role="list" class="divide-y divide-gray-200 border-t border-b border-gray-200"
+                    id="cart-items-container">
+                    <!-- Items injected here -->
+                </ul>
+            </section>
+
+            <!-- Order Summary -->
+            <section aria-labelledby="summary-heading"
+                class="mt-16 rounded-lg bg-gray-50 px-4 py-6 sm:p-6 lg:col-span-5 lg:mt-0 lg:p-8">
+                <h2 id="summary-heading" class="text-lg font-medium text-gray-900">Order summary</h2>
+
+                <dl class="mt-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <dt class="text-sm text-gray-600">Subtotal</dt>
+                        <dd class="text-sm font-medium text-gray-900" id="cart-subtotal">$0.00</dd>
+                    </div>
+                    <div class="flex items-center justify-between border-t border-gray-200 pt-4">
+                        <dt class="text-sm text-gray-600">Shipping estimate</dt>
+                        <dd class="text-sm font-medium text-gray-900">$5.00</dd>
+                    </div>
+                    <div class="flex items-center justify-between border-t border-gray-200 pt-4">
+                        <dt class="text-base font-medium text-gray-900">Order total</dt>
+                        <dd class="text-base font-medium text-gray-900" id="cart-total">$0.00</dd>
+                    </div>
+                </dl>
+
+                <div class="mt-6">
+                    <a href="checkout.html"
+                        class="w-full bg-brand-black border border-transparent rounded-md shadow-sm py-3 px-4 text-base font-medium text-white hover:bg-dark-rose focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-dark-rose flex justify-center transition-colors">
+                        Checkout
+                    </a>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <button onclick="window.clearCart()" class="text-sm text-red-500 hover:text-red-700 underline">Clear
+                        Cart</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer id="footer-container" class="bg-brand-black text-white pt-16 pb-8"></footer>
+
+    <script type="module">
+        import { renderNavbar, renderFooter } from './assets/js/modules/ui.js';
+        import { cart } from './assets/js/modules/cart.js';
+
+        function renderCart() {
+            const items = cart.getItems();
+            const container = document.getElementById('cart-items-container');
+
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <li class="py-10 text-center text-gray-500">
+                        <i class="ph ph-shopping-cart text-4xl mb-3 block"></i>
+                        Your cart is empty. <a href="shop.html" class="text-dark-rose font-medium hover:underline">Start shopping</a>
+                    </li>
+                `;
+                updateSummary(0);
+                return;
+            }
+
+            container.innerHTML = items.map(item => `
+                <li class="flex py-6 sm:py-10">
+                    <div class="flex-shrink-0">
+                        <img src="${item.image}" alt="${item.name}" class="h-24 w-24 rounded-md object-cover object-center sm:h-32 sm:w-32 hover:opacity-75 transition-opacity">
+                    </div>
+
+                    <div class="ml-4 flex flex-1 flex-col justify-between sm:ml-6">
+                        <div class="relative pr-9 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:pr-0">
+                            <div>
+                                <div class="flex justify-between">
+                                    <h3 class="text-sm">
+                                        <a href="product.html?id=${item.id}" class="font-medium text-gray-700 hover:text-gray-800">${item.name}</a>
+                                    </h3>
+                                </div>
+                                <div class="mt-1 flex text-sm">
+                                    <p class="text-gray-500">Color: ${item.color}</p>
+                                    <p class="ml-4 border-l border-gray-200 pl-4 text-gray-500">Size: ${item.size}</p>
+                                </div>
+                                <p class="mt-1 text-sm font-medium text-gray-900">$${item.price.toFixed(2)}</p>
+                            </div>
+
+                            <div class="mt-4 sm:mt-0 sm:pr-9">
+                                <label for="quantity-${item.cartId}" class="sr-only">Quantity, ${item.name}</label>
+                                <div class="flex items-center space-x-3">
+                                    <button onclick="window.updateQty('${item.cartId}', ${item.quantity - 1})" class="p-1 text-gray-400 hover:text-gray-500"><i class="ph ph-minus"></i></button>
+                                    <span class="text-gray-900 font-medium">${item.quantity}</span>
+                                    <button onclick="window.updateQty('${item.cartId}', ${item.quantity + 1})" class="p-1 text-gray-400 hover:text-gray-500"><i class="ph ph-plus"></i></button>
+                                </div>
+
+                                <div class="absolute top-0 right-0">
+                                    <button type="button" onclick="window.removeItem('${item.cartId}')" class="-m-2 inline-flex p-2 text-gray-400 hover:text-red-500 transition-colors">
+                                        <span class="sr-only">Remove</span>
+                                        <i class="ph ph-trash text-xl"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            `).join('');
+
+            updateSummary(cart.getTotal());
+        }
+
+        function updateSummary(subtotal) {
+            const shipping = subtotal > 0 ? 5.00 : 0;
+            document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('cart-total').textContent = `$${(subtotal + shipping).toFixed(2)}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderNavbar();
+            renderFooter();
+            cart.init();
+            renderCart();
+
+            // Listen for cart updates
+            window.addEventListener('cartUpdated', renderCart);
+        });
+
+        // Global handlers
+        window.updateQty = (cartId, qty) => {
+            if (qty < 1) return;
+            cart.updateQuantity(cartId, qty);
+        };
+
+        window.removeItem = (cartId) => {
+            if (confirm('Remove this item?')) {
+                cart.removeItem(cartId);
+            }
+        };
+
+        window.clearCart = () => {
+            if (confirm('Are you sure you want to clear your cart?')) {
+                cart.saveItems([]); // Direct clear
+                cart.updateCartCount();
+            }
+        };
+    </script>
+</body>
+
+</html>

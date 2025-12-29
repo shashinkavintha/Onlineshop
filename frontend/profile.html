@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | LuxeAttire</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: { 'dark-rose': '#BE123C', 'brand-black': '#111111' }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 font-sans antialiased text-gray-900">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 h-20 flex items-center justify-between">
+            <a href="index.html" class="text-2xl font-bold tracking-tighter">
+                Luxe<span class="text-dark-rose">Attire</span>.
+            </a>
+            <div class="flex items-center space-x-6">
+                <a href="shop.html" class="text-gray-600 hover:text-dark-rose transition-colors">Shop</a>
+                <button onclick="logout()" class="text-red-500 hover:text-red-700 font-medium">Sign Out</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8">
+        <div class="max-w-4xl mx-auto">
+            <!-- Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">My Account</h1>
+                <p class="text-gray-500">Welcome back, <span id="user-name"
+                        class="font-medium text-brand-black">User</span></p>
+            </div>
+
+            <!-- Orders Section -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                    <h2 class="text-xl font-bold">Order History</h2>
+                    <span id="order-count"
+                        class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs font-medium">0 Orders</span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-gray-50 text-gray-500">
+                            <tr>
+                                <th class="p-4 font-medium uppercase">Order ID</th>
+                                <th class="p-4 font-medium uppercase">Date</th>
+                                <th class="p-4 font-medium uppercase">Status</th>
+                                <th class="p-4 font-medium uppercase">Total</th>
+                                <th class="p-4 font-medium uppercase text-right">Items</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-list" class="divide-y divide-gray-100">
+                            <!-- Orders will be injected here -->
+                            <tr>
+                                <td colspan="5" class="p-8 text-center text-gray-400">Loading orders...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check Auth
+        const userStr = localStorage.getItem('user');
+        if (!userStr) {
+            window.location.href = 'login.html';
+        }
+        const user = JSON.parse(userStr);
+        document.getElementById('user-name').textContent = user.fullName;
+
+        // Logout
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        }
+
+        // Fetch Orders
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch(`http://localhost:8080/api/orders/user/${user.id}`, {
+                    headers: { 'Authorization': `Bearer ${user.token}` }
+                });
+                if (!response.ok) throw new Error('Failed to fetch orders');
+                const orders = await response.json();
+
+                document.getElementById('order-count').textContent = `${orders.length} Orders`;
+                const tbody = document.getElementById('orders-list');
+
+                if (orders.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="p-8 text-center text-gray-500">No orders found.</td></tr>';
+                    return;
+                }
+
+                // Sort newest first
+                orders.sort((a, b) => b.id - a.id);
+
+                tbody.innerHTML = orders.map(order => `
+                    <tr class="hover:bg-gray-50 transition-colors">
+                        <td class="p-4 font-medium">#${order.id}</td>
+                        <td class="p-4 text-gray-500">${new Date(order.orderDate).toLocaleDateString()}</td>
+                        <td class="p-4">
+                            <span class="px-2 py-1 rounded-full text-xs font-medium 
+                                ${getStatusColor(order.status)}">
+                                ${order.status}
+                            </span>
+                        </td>
+                        <td class="p-4 font-medium">$${order.totalAmount.toFixed(2)}</td>
+                        <td class="p-4 text-right text-gray-500">${order.items.length} items</td>
+                    </tr>
+                `).join('');
+
+            } catch (error) {
+                console.error('Error fetching orders:', error);
+                document.getElementById('orders-list').innerHTML =
+                    '<tr><td colspan="5" class="p-8 text-center text-red-500">Failed to load orders.</td></tr>';
+            }
+        });
+
+        function getStatusColor(status) {
+            switch (status) {
+                case 'PENDING': return 'bg-yellow-100 text-yellow-800';
+                case 'PROCESSING': return 'bg-blue-100 text-blue-800';
+                case 'SHIPPED': return 'bg-purple-100 text-purple-800';
+                case 'DELIVERED': return 'bg-green-100 text-green-800';
+                case 'CANCELLED': return 'bg-red-100 text-red-800';
+                default: return 'bg-gray-100 text-gray-800';
+            }
+        }
+    </script>
+
+</body>
+
+</html>
